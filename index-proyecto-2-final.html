@@ -1,0 +1,2392 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DACH Industrial Pre-Purchase Verification Dossier</title>
+<style>
+:root{--bg:#eef0ee;--sf:#fff;--tx:#1a1c1e;--mu:#555b63;--ln:#cfd3d1;--ac:#24405e;--R:#a8231b;--A:#7a5000;--G:#1d6436;--Rb:#fbe8e6;--Ab:#fdf1d3;--Gb:#e3f2e7}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#15181b;--sf:#1e2226;--tx:#e8e9e7;--mu:#a7adb4;--ln:#363c42;--ac:#a9c8ee;--R:#ff9b91;--A:#f3c75a;--G:#86d9a0;--Rb:#3b1c1a;--Ab:#382d10;--Gb:#14301f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:var(--sf);border-bottom:3px solid var(--ac);padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{font:600 19px/1.25 Georgia,"Times New Roman",serif;margin:0}
+h1 small{display:block;font:13px "Segoe UI",system-ui,sans-serif;color:var(--mu);margin-top:2px}
+.bar{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:13px;padding:7px 11px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:4px;cursor:pointer}
+button.p{background:var(--ac);color:var(--sf);border-color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:16px 20px 40px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin-bottom:14px}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none}
+nav button[aria-selected=true]{border-color:var(--ac);font-weight:600}
+section{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:14px 16px;margin-bottom:14px}
+h2{font:600 16px Georgia,serif;color:var(--ac);margin:0 0 10px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+label{display:flex;flex-direction:column;font-size:12.5px;color:var(--mu);gap:3px}
+input,select,textarea{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--ln);border-radius:4px;background:var(--bg);color:var(--tx);width:100%;font-variant-numeric:tabular-nums}
+input.bad{border-color:var(--R);background:var(--Rb)}
+textarea{min-height:80px;resize:vertical}
+.ck{display:grid;grid-template-columns:22px 1fr 180px 1fr;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--ln)}
+.ck b{font-variant-numeric:tabular-nums;color:var(--mu)}
+.crit{font-size:11.5px;color:var(--R);margin-left:6px}
+select[data-s=ok]{border-left:5px solid var(--G)}select[data-s=pend]{border-left:5px solid var(--A)}select[data-s=alert]{border-left:5px solid var(--R)}
+@media(max-width:720px){.ck{grid-template-columns:22px 1fr}.ck select,.ck input{grid-column:2}}
+.risk{border-left:6px solid;padding:12px 14px;border-radius:4px;margin-bottom:14px}
+.risk.R{border-color:var(--R);background:var(--Rb)}.risk.A{border-color:var(--A);background:var(--Ab)}.risk.G{border-color:var(--G);background:var(--Gb)}
+.risk strong{font-size:16px}
+.risk ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}
+.fr{font-size:12.5px;color:var(--mu);margin-top:4px}
+.sR{color:var(--R);font-weight:600}.sA{color:var(--A);font-weight:600}.sG{color:var(--G);font-weight:600}.sI{color:var(--mu)}
+pre{white-space:pre-wrap;font:13.5px/1.55 Consolas,"Courier New",monospace;background:var(--bg);border:1px solid var(--ln);padding:12px;border-radius:4px}
+.hid{display:none}
+#sheet{background:#fff;color:#111;max-width:794px;margin:0 auto;padding:24px;font:10px/1.35 "Segoe UI",Arial,sans-serif;border:1px solid var(--ln)}
+#sheet h3{font:600 15px Georgia,serif;margin:0 0 2px}
+#sheet .hd{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #24405e;padding-bottom:6px;margin-bottom:7px}
+#sheet .bd{display:inline-block;padding:4px 10px;font-weight:700;color:#fff;border-radius:3px}
+#sheet .rk{padding:5px 8px;margin-bottom:6px;background:#f5f6f6}
+#sheet .rk strong{font-size:11px}#sheet .fr{color:#444;font-size:inherit}
+#sheet ul{margin:2px 0;padding-left:15px}
+#sheet ul.two{column-count:2;column-gap:16px}
+#sheet ul.two li{break-inside:avoid}
+#sheet table{width:100%;border-collapse:collapse;margin:5px 0;font-variant-numeric:tabular-nums}
+#sheet td,#sheet th{border:1px solid #b9bdc2;padding:2.5px 5px;text-align:left;vertical-align:top}
+#sheet th{background:#eceff2;font-weight:600}
+#sheet .sR{color:#a8231b}#sheet .sA{color:#7a5000}#sheet .sG{color:#1d6436}#sheet .sI{color:#555}
+#sheet .pw{white-space:pre-wrap;overflow-wrap:anywhere}
+#sheet .url{word-break:break-all;color:#1e40af;text-decoration:none}
+#sheet .ft{border-top:1px solid #999;margin-top:7px;padding-top:4px;font-size:8.2px;color:#333}
+@page{size:A4;margin:10mm}
+@media print{body{background:#fff}header,nav,#vForm,#vMail,.np{display:none!important}main{padding:0;max-width:none}#vSheet{display:block!important}#sheet{border:0;padding:0;max-width:none;font-size:8.8px;line-height:1.28}#sheet .bd,#sheet th,#sheet .rk{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+input.bad,
+textarea.bad,
+select.bad {
+  border-color: var(--R);
+  background: var(--Rb);
+}
+
+select[data-s="na"] {
+  border-left: 5px solid var(--mu);
+}
+
+#appStatus:empty {
+  display: none;
+}
+
+#privacyNotice,
+#appStatus {
+  overflow-wrap: anywhere;
+}
+
+#risk {
+  overflow-wrap: anywhere;
+}
+
+#mail {
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+#sheet {
+  overflow-wrap: anywhere;
+}
+
+#sheet table {
+  table-layout: fixed;
+}
+
+#sheet th,
+#sheet td {
+  overflow-wrap: anywhere;
+}
+
+#sheet .pw {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+nav {
+  overflow-x: auto;
+}
+
+nav button {
+  flex-shrink: 0;
+}
+
+[role="tabpanel"]:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 4px;
+}
+
+@media (max-width: 420px) {
+  header {
+    padding: 12px;
+  }
+
+  main {
+    padding: 12px 12px 24px;
+  }
+
+  section {
+    padding: 12px;
+  }
+
+  .g {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #sheet {
+    padding: 12px;
+  }
+
+  #sheet .hd {
+    flex-direction: column;
+  }
+
+  #sheet ul.two {
+    column-count: 1;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  #appStatus,
+  #privacyNotice {
+    display: none !important;
+  }
+
+  #vSheet,
+  #vSheet[hidden] {
+    display: block !important;
+  }
+
+  #sheet {
+    color: #111;
+    background: #fff;
+    overflow: visible;
+  }
+
+  #sheet .hd,
+  #sheet .ft,
+  #sheet tr,
+  #sheet li {
+    break-inside: avoid;
+  }
+
+  #sheet thead {
+    display: table-header-group;
+  }
+
+  /*
+   * Se permite que las tablas largas ocupen varias páginas.
+   * No se promete una ficha de una sola página.
+   */
+  #sheet table {
+    break-inside: auto;
+  }
+
+  #sheet a {
+    color: #111;
+    text-decoration: underline;
+  }
+
+  #sheet .bd,
+  #sheet th,
+  #sheet .rk {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+</head>
+<body>
+<header><h1></h1><div class="bar">
+<button id="bLang"></button><button id="bDemo"></button><button id="bClear"></button><button id="bExp"></button><button id="bImp"></button><input type="file" id="fImp" accept="application/json,.json" hidden><button class="p" id="bPrint"></button>
+</div></header>
+<main>
+<nav role="tablist"><button data-v="vForm"></button><button data-v="vMail"></button><button data-v="vSheet"></button></nav>
+<div id="risk" class="risk np"></div>
+<div id="vForm"></div>
+<div id="vMail" class="hid"><section><h2 id="tMail"></h2><p><button class="p" id="bCopy"></button> <span id="cpMsg" role="status"></span></p><pre id="mail"></pre></section></div>
+<div id="vSheet" class="hid"><div id="sheet"></div></div>
+</main>
+<script>
+'use strict';
+const T={
+title:['DACH Industrial Pre-Purchase Verification Dossier','DACH Industrial Pre-Purchase Verification Dossier'],
+sub:['Verificación previa a compra de maquinaria industrial y vehículos pesados (DE/AT/CH)','Pre-purchase verification of industrial machinery and heavy vehicles (DE/AT/CH)'],
+lang:['EN','ES'],demo:['Cargar caso ilustrativo','Load sample case'],clear:['Limpiar expediente','Clear dossier'],
+exp:['Exportar JSON','Export JSON'],imp:['Importar JSON','Import JSON'],print:['Imprimir / Guardar PDF (A4)','Print / Save PDF (A4)'],
+vForm:['Expediente','Dossier'],vMail:['Correo DE','German email'],vSheet:['Ficha ejecutiva','Executive sheet'],
+s1:['Identificación del expediente','Dossier identification'],s2:['Verificación del vendedor y fiscalidad','Seller verification and tax'],
+s3:['Checklist de auditoría documental y técnica','Document and technical audit checklist'],s4:['Notas ejecutivas del operador','Operator executive notes'],
+ref:['Referencia interna','Internal reference'],date:['Fecha','Date'],op:['Operador','Operator'],ctry:['País proveedor','Supplier country'],
+cat:['Categoría de activo','Asset category'],model:['Marca / modelo','Make / model'],year:['Año','Year'],use:['Horas de uso / km','Operating hours / km'],
+sn:['N.º de serie / chasis','Serial / chassis no.'],snSt:['Estado n.º de serie','Serial no. status'],price:['Precio neto (€)','Net price (€)'],url:['Enlace de referencia','Reference link'],
+seller:['Empresa vendedora','Selling company'],city:['Ciudad / PLZ','City / postcode'],contact:['Persona de contacto','Contact person'],
+chan:['Canal verificado','Verified channel'],stock:['Disponibilidad real en stock','Actual stock availability'],vat:['Régimen IVA','VAT scheme'],kau:['Exigencia de fianza (Kaution)','Deposit required (Kaution)'],
+notes:['Notas ejecutivas','Executive notes'],next:['Recomendación de siguiente paso','Recommended next step'],
+c1:['Carretilla elevadora','Forklift'],c2:['Maquinaria CNC / Metalurgia','CNC / metalworking machinery'],c3:['Grúa móvil / Elevación','Mobile crane / lifting'],
+c4:['Maquinaria de Obra Pública','Construction machinery'],c5:['Cabeza tractora / Semirremolque','Tractor unit / semi-trailer'],c6:['Otro equipo industrial','Other industrial equipment'],
+ok:['Verificado','Verified'],pend:['Pendiente','Pending'],alert:['Incidencia / Alerta','Issue / Alert'],nf:['No facilitado','Not provided'],
+tel:['Llamada telefónica','Phone call'],mail:['Correo','Email'],vid:['Vídeo en directo','Live video'],
+conf:['Confirmada','Confirmed'],res:['Reservada','Reserved'],unc:['Sin confirmar','Unconfirmed'],
+mwst:['MwSt. ausweisbar','MwSt. ausweisbar'],p25:['§25a Differenzbesteuerung / Margen','§25a Differenzbesteuerung / Margin'],vunc:['No confirmado','Not confirmed'],
+no:['No','No'],yes:['Sí (fianza IVA/MwSt.)','Yes (VAT/MwSt. deposit)'],
+i1:['Typenschild coincide con el n.º de serie','Type plate (Typenschild) matches serial no.'],i2:['Declaración CE (CE-Konformitätserklärung)','CE declaration (CE-Konformitätserklärung)'],
+i3:['Inspección vigente (UVV / TÜV / HU)','Valid inspection (UVV / TÜV / HU)'],i4:['Historial de mantenimiento (Wartungshistorie)','Maintenance history (Wartungshistorie)'],
+i5:['Vídeo reciente en funcionamiento, sin editar','Recent unedited running video'],i6:['Componentes críticos','Critical components'],
+i7:['Propiedad libre de cargas (Eigentumsnachweis)','Lien-free ownership (Eigentumsnachweis)'],i8:['Condiciones de carga y plazo de retirada','Loading terms and pickup window'],
+obs:['Observación','Note'],crit:['crítico','critical'],status:['Estado','Status'],item:['Ítem','Item'],
+R:['ROJO · Alto riesgo: no avanzar a pago','RED · High risk: do not proceed to payment'],
+A:['ÁMBAR · Verificación incompleta: proceder con cautela','AMBER · Incomplete verification: proceed with caution'],
+G:['VERDE · Apto para decisión comercial / inspección física','GREEN · Fit for commercial decision / physical inspection'],
+fired:['Reglas disparadas','Triggered rules'],nofire:['Ninguna regla disparada.','No rule triggered.'],
+r1:['R1 · Ítem crítico en Incidencia/Alerta: ','R1 · Critical item flagged Issue/Alert: '],
+r2:['R2 · Disponibilidad no confirmada: ','R2 · Availability not confirmed: '],
+r3:['R3 · Propiedad libre de cargas no verificada (ítem 7): ','R3 · Lien-free ownership not verified (item 7): '],
+r4:['R4 · IVA incompatible o no aclarado para compra intracomunitaria: ','R4 · VAT scheme incompatible or unclear for intra-EU purchase: '],
+r4ch:['R4 · Régimen fiscal de exportación (CH → UE) no aclarado o incompatible: ','R4 · Export tax scheme (CH → EU) unclear or incompatible: '],
+r5:['R5 · N.º de serie / chasis no facilitado','R5 · Serial / chassis no. not provided'],
+a1:['A1 · Ítem crítico pendiente: ','A1 · Critical item pending: '],a2:['A2 · Ítem no crítico con incidencia: ','A2 · Non-critical item with issue: '],
+a3:['A3 · N.º de serie / chasis pendiente de verificar','A3 · Serial / chassis no. pending verification'],a4:['A4 · Exigencia de fianza (Kaution) sin confirmar','A4 · Deposit (Kaution) requirement unconfirmed'],
+n1:['I1 · Ítem no crítico pendiente (no altera el color): ','I1 · Non-critical item pending (no colour change): '],
+copy:['Copiar correo DE','Copy DE email'],copied:['Copiado.','Copied.'],
+nomail:['Sin puntos pendientes ni incidencias: no hace falta correo de seguimiento.','No pending items or issues: no follow-up email needed.'],
+disc:['Descargo: este dossier refleja únicamente información reportada por el vendedor y documentación revisada a distancia. No constituye certificación técnica ni legal y no sustituye la inspección física del activo ni el asesoramiento jurídico o fiscal.','Disclaimer: this dossier reflects only seller-reported information and documents reviewed remotely. It is not a technical or legal certification and does not replace a physical inspection of the asset or legal or tax advice.'],
+gen:['Generado','Generated'],confClear:['Se borrará el expediente actual. ¿Continuar?','The current dossier will be erased. Continue?'],
+badJson:['El archivo no es un expediente JSON válido.','The file is not a valid dossier JSON.']
+};
+const COMP={c1:['batería/motor, mástil, hidráulica','battery/engine, mast, hydraulics','Batterie bzw. Antrieb, Hubmast, Hydraulik'],c2:['husillo, control CNC, guías','spindle, CNC control, guideways','Spindel, CNC-Steuerung, Führungen'],c3:['pluma, hidráulica, estabilizadores','boom, hydraulics, outriggers','Ausleger, Hydraulik, Abstützungen'],c4:['motor, hidráulica, tren de rodaje','engine, hydraulics, undercarriage','Motor, Hydraulik, Fahrwerk'],c5:['motor, caja de cambios, frenos','engine, gearbox, brakes','Motor, Getriebe, Bremsen'],c6:['componentes principales','main components','Hauptkomponenten']};
+const F1=[['ref','text'],['date','date'],['op','text'],['ctry',['DE','AT','CH']],['cat',['c1','c2','c3','c4','c5','c6']],['model','text'],['year','number'],['use','text'],['sn','text'],['snSt',['pend','ok','nf']],['price','number'],['url','url']];
+const F2=[['seller','text'],['city','text'],['contact','text'],['chan',['tel','mail','vid']],['stock',['unc','conf','res']],['vat',['vunc','mwst','p25']],['kau',['unc','no','yes']]];
+const CR=[0,1,2,4,5,6],KEY='dachDossier.v1',ST=['ok','pend','alert'];
+
+/*
+ * DACH Industrial Dossier — revisión 2
+ *
+ * - Importación con esquema y límites.
+ * - Datos importados tratados como no confiables.
+ * - Campos esenciales y contradicciones influyen en el riesgo.
+ * - Régimen de margen: revisión fiscal, no veto automático.
+ * - CH: revisión aduanera independiente.
+ * - El verde no autoriza el pago ni certifica el activo.
+ */
+
+Object.assign(T, {
+  chan: ['Canal de contacto', 'Contact channel'],
+  price: ['Precio ofertado', 'Quoted price'],
+  currency: ['Moneda de la oferta', 'Quote currency'],
+
+  vendorSt: [
+    'Identidad del vendedor contrastada',
+    'Seller identity independently checked'
+  ],
+  bankSt: [
+    'Titularidad bancaria contrastada',
+    'Bank account ownership independently checked'
+  ],
+  taxSt: [
+    'Tratamiento fiscal revisado',
+    'Tax treatment reviewed'
+  ],
+  customsSt: [
+    'Documentación aduanera CH → UE revisada',
+    'CH → EU customs documentation reviewed'
+  ],
+
+  mwst: [
+    'Régimen ordinario / impuesto desglosable',
+    'Ordinary scheme / separately stated tax'
+  ],
+  p25: [
+    'Régimen de margen indicado por el vendedor',
+    'Seller indicates a margin scheme'
+  ],
+  export: [
+    'Oferta de exportación indicada por el vendedor',
+    'Seller indicates an export offer'
+  ],
+  na: ['No aplicable, justificado', 'Not applicable, justified'],
+
+  G: [
+    'VERDE · Declaraciones completas; no autoriza pago',
+    'GREEN · Declarations complete; not a payment authorisation'
+  ],
+  A: [
+    'ÁMBAR · Verificación incompleta o pendiente',
+    'AMBER · Verification incomplete or pending'
+  ],
+  R: [
+    'ROJO · Incidencia o contradicción: detener y revisar',
+    'RED · Issue or contradiction: stop and review'
+  ],
+
+  r4: [
+    'Fiscalidad sin confirmar o pendiente de revisión',
+    'Tax treatment unconfirmed or awaiting review'
+  ],
+  r4ch: [
+    'Tratamiento de exportación/importación pendiente de revisión',
+    'Export/import treatment awaiting review'
+  ],
+  r5: [
+    'N.º de serie declarado no facilitado o contradictorio',
+    'Serial number declared unavailable or contradictory'
+  ],
+
+  invalidField: ['Campo inválido: ', 'Invalid field: '],
+  missingField: ['Información pendiente: ', 'Missing information: '],
+  verification: ['Verificación: ', 'Verification: '],
+  evidence: [
+    'Falta referencia de evidencia para ítem crítico verificado: ',
+    'Missing evidence reference for a verified critical item: '
+  ],
+  invalidNA: [
+    'No aplicable no permitido o sin justificación: ',
+    'Not applicable is disallowed or unjustified: '
+  ],
+
+  importConfirm: [
+    'La importación sustituirá el expediente actual. ¿Continuar?',
+    'Importing will replace the current dossier. Continue?'
+  ],
+  demoConfirm: [
+    'El ejemplo sustituirá el expediente actual. ¿Continuar?',
+    'The sample will replace the current dossier. Continue?'
+  ],
+  imported: ['Expediente importado.', 'Dossier imported.'],
+  saved: ['Guardado localmente.', 'Saved locally.'],
+  saveError: [
+    'No se pudo guardar localmente. Exporta JSON para conservar el expediente.',
+    'Local saving failed. Export JSON to preserve the dossier.'
+  ],
+  importError: [
+    'Importación rechazada: estructura, tipos o límites no válidos.',
+    'Import rejected: invalid structure, types or limits.'
+  ],
+  tooLarge: [
+    'El archivo supera el límite de 256 KiB.',
+    'The file exceeds the 256 KiB limit.'
+  ],
+  manualCopy: [
+    'No se ha copiado automáticamente. Texto seleccionado: usa Ctrl+C o Cmd+C.',
+    'Automatic copying failed. Text selected: use Ctrl+C or Cmd+C.'
+  ],
+  privacy: [
+    'Borrador guardado en este navegador, sin cifrado. No introduzcas contraseñas ' +
+    'ni credenciales bancarias. La aplicación no envía estos datos a un servidor.',
+    'Draft stored in this browser without encryption. Do not enter passwords ' +
+    'or banking credentials. This application does not send this data to a server.'
+  ],
+  checkLogic: ['Comprobar reglas', 'Check rules']
+});
+
+const $ = selector => document.querySelector(selector);
+
+const escapeHTML = value =>
+  String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+
+const esc = escapeHTML;
+const APP_ID = 'dach-industrial-dossier';
+const STORE_KEY = 'dachDossier.v2';
+const MAX_FILE_SIZE = 256 * 1024;
+const MAX_PRICE = 1_000_000_000;
+
+const STATUS = [...ST, 'na'];
+const NA_ALLOWED = new Set([1, 2]);
+
+const ASSET_FIELDS = [
+  ...F1,
+  ['currency', ['EUR', 'CHF']]
+];
+
+const SELLER_FIELDS = [
+  ...F2.map(([key, type]) =>
+    key === 'vat'
+      ? [key, ['vunc', 'mwst', 'p25', 'export']]
+      : [key, type]
+  ),
+  ['vendorSt', ['pend', 'ok', 'alert']],
+  ['bankSt', ['pend', 'ok', 'alert']],
+  ['taxSt', ['pend', 'ok', 'alert']],
+  ['customsSt', ['pend', 'ok', 'alert']]
+];
+
+const ALL_FIELDS = [...ASSET_FIELDS, ...SELLER_FIELDS];
+
+const TEXT_LIMITS = {
+  ref: 100,
+  date: 10,
+  op: 200,
+  model: 200,
+  year: 4,
+  use: 100,
+  sn: 100,
+  price: 40,
+  url: 2048,
+  seller: 200,
+  city: 200,
+  contact: 200,
+  notes: 700,
+  next: 300
+};
+
+let saveTimer;
+let dirty = false;
+let storageFailed = false;
+let importSequence = 0;
+let activeView = 'vForm';
+
+function localISODate(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function blank() {
+  return {
+    lang: 'es',
+    ref: '',
+    date: localISODate(),
+    op: '',
+    ctry: 'DE',
+    cat: 'c1',
+    model: '',
+    year: '',
+    use: '',
+    sn: '',
+    snSt: 'pend',
+    price: '',
+    currency: 'EUR',
+    url: '',
+    seller: '',
+    city: '',
+    contact: '',
+    chan: 'tel',
+    stock: 'unc',
+    vat: 'vunc',
+    kau: 'unc',
+    vendorSt: 'pend',
+    bankSt: 'pend',
+    taxSt: 'pend',
+    customsSt: 'pend',
+    notes: '',
+    next: '',
+    ck: Array.from({ length: 8 }, () => ({ s: 'pend', o: '' }))
+  };
+}
+
+function isRecord(value) {
+  return value !== null &&
+    typeof value === 'object' &&
+    !Array.isArray(value);
+}
+
+function allowedOptions(key, options, state) {
+  return key === 'vat' && state.ctry !== 'CH'
+    ? options.filter(value => value !== 'export')
+    : options;
+}
+
+/*
+ * Normalización con lista blanca.
+ * Los campos nuevos ausentes en un expediente antiguo quedan pendientes.
+ */
+function normalize(data, strict = true) {
+  if (!isRecord(data) || !Array.isArray(data.ck) || data.ck.length !== 8) {
+    throw new TypeError('Estructura del expediente inválida.');
+  }
+
+  const result = blank();
+  const allowedKeys = new Set(Object.keys(result));
+
+  if (strict) {
+    for (const key of Object.keys(data)) {
+      if (!allowedKeys.has(key)) {
+        throw new TypeError(`Campo desconocido: ${key}`);
+      }
+    }
+  }
+
+  if (Object.hasOwn(data, 'lang')) {
+    if (!['es', 'en'].includes(data.lang)) {
+      throw new TypeError('Idioma inválido.');
+    }
+    result.lang = data.lang;
+  }
+
+  for (const [key, type] of ALL_FIELDS) {
+    if (!Object.hasOwn(data, key)) continue;
+
+    const value = data[key];
+
+    if (Array.isArray(type)) {
+      if (typeof value !== 'string' || !type.includes(value)) {
+        throw new TypeError(`Selector inválido: ${key}`);
+      }
+
+      result[key] = value;
+      continue;
+    }
+
+    const accepted =
+      typeof value === 'string' ||
+      (
+        type === 'number' &&
+        typeof value === 'number' &&
+        Number.isFinite(value)
+      );
+
+    if (!accepted) throw new TypeError(`Tipo inválido: ${key}`);
+
+    const text = String(value);
+
+    if (text.length > TEXT_LIMITS[key]) {
+      throw new RangeError(`Longitud excedida: ${key}`);
+    }
+
+    result[key] = text;
+  }
+
+  for (const key of ['notes', 'next']) {
+    if (!Object.hasOwn(data, key)) continue;
+
+    if (
+      typeof data[key] !== 'string' ||
+      data[key].length > TEXT_LIMITS[key]
+    ) {
+      throw new TypeError(`Texto inválido: ${key}`);
+    }
+
+    result[key] = data[key];
+  }
+
+  result.ck = data.ck.map((item, index) => {
+    if (
+      !isRecord(item) ||
+      !STATUS.includes(item.s) ||
+      typeof item.o !== 'string' ||
+      item.o.length > 90 ||
+      Object.keys(item).some(key => !['s', 'o'].includes(key))
+    ) {
+      throw new TypeError(`Checklist inválido: ${index + 1}`);
+    }
+
+    return { s: item.s, o: item.o };
+  });
+
+  if (result.ctry !== 'CH' && result.vat === 'export') {
+    throw new TypeError('La opción de exportación requiere país CH.');
+  }
+
+  return result;
+}
+
+function decodeDocument(parsed) {
+  if (
+    isRecord(parsed) &&
+    parsed.app === APP_ID &&
+    parsed.version === 2
+  ) {
+    return normalize(parsed.data);
+  }
+
+  /*
+   * Compatibilidad con JSON exportado por tu proyecto original.
+   * No se aceptan sobres de versiones desconocidas.
+   */
+  if (isRecord(parsed) && !Object.hasOwn(parsed, 'app')) {
+    return normalize(parsed);
+  }
+
+  throw new TypeError('Formato o versión no admitidos.');
+}
+
+function load() {
+  try {
+    const current = localStorage.getItem(STORE_KEY);
+
+    if (current) {
+      return decodeDocument(JSON.parse(current));
+    }
+
+    const legacy = localStorage.getItem(KEY);
+
+    if (legacy) {
+      return normalize(JSON.parse(legacy));
+    }
+  } catch (error) {
+    storageFailed = true;
+    console.warn('No se pudo recuperar el expediente.', error);
+  }
+
+  return blank();
+}
+
+let S = load();
+
+function t(key) {
+  return T[key]?.[S.lang === 'en' ? 1 : 0] ?? key;
+}
+
+function envelope() {
+  return {
+    app: APP_ID,
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    data: S
+  };
+}
+
+function notify(text) {
+  $('#appStatus').textContent = text;
+}
+
+function persist() {
+  clearTimeout(saveTimer);
+
+  if (!dirty) return;
+
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(envelope()));
+    dirty = false;
+    storageFailed = false;
+    notify(t('saved'));
+  } catch (error) {
+    storageFailed = true;
+    notify(t('saveError'));
+    console.warn('No se pudo guardar el expediente.', error);
+  }
+}
+
+function scheduleSave() {
+  dirty = true;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(persist, 350);
+}
+
+function itemName(index, state = S) {
+  const component = COMP[state.cat] ?? COMP.c6;
+  const detail = component[S.lang === 'en' ? 1 : 0];
+
+  return t(`i${index + 1}`) +
+    (index === 5 ? ` (${detail})` : '');
+}
+
+function parsePrice(raw) {
+  const text = String(raw ?? '').trim();
+
+  if (!/^\d+(?:[.,]\d{1,2})?$/.test(text)) return null;
+
+  const value = Number(text.replace(',', '.'));
+
+  return Number.isFinite(value) && value >= 0 && value <= MAX_PRICE
+    ? value
+    : null;
+}
+
+function validDate(raw) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return false;
+
+  const [year, month, day] = raw.split('-').map(Number);
+
+  if (year < 1800 || year > 9999) return false;
+
+  const date = new Date(year, month - 1, day, 12);
+
+  return (
+    date.getFullYear() === year &&
+    date.getMonth() === month - 1 &&
+    date.getDate() === day
+  );
+}
+
+function validYear(raw) {
+  if (!/^\d{4}$/.test(raw)) return false;
+
+  const year = Number(raw);
+
+  /*
+   * Límite de plausibilidad de la aplicación; no es una norma técnica.
+   */
+  return year >= 1800 && year <= new Date().getFullYear() + 1;
+}
+
+function safeURL(raw) {
+  if (!raw.trim()) return null;
+
+  try {
+    const url = new URL(raw.trim());
+
+    return (
+      ['http:', 'https:'].includes(url.protocol) &&
+      !url.username &&
+      !url.password
+    ) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function fieldError(key, state = S) {
+  const value = state[key];
+
+  if (key === 'price' && value !== '' && parsePrice(value) === null) {
+    return true;
+  }
+
+  if (key === 'year' && value !== '' && !validYear(value)) {
+    return true;
+  }
+
+  if (key === 'date' && !validDate(value)) {
+    return true;
+  }
+
+  if (key === 'url' && value.trim() && !safeURL(value)) {
+    return true;
+  }
+
+  return false;
+}
+
+/*
+ * Motor de reglas.
+ * Todas las verificaciones son declaraciones del operador:
+ * este código no consulta registros, VIES ni bancos.
+ */
+function rules(state = S) {
+  const triggered = [];
+
+  const add = (level, text) => {
+    triggered.push({ level, text });
+  };
+
+  for (const key of ['date', 'year', 'price', 'url']) {
+    if (fieldError(key, state)) {
+      add('R', t('invalidField') + t(key));
+    }
+  }
+
+  for (const key of ['ref', 'op', 'model', 'seller']) {
+    if (!state[key].trim()) {
+      add('A', t('missingField') + t(key));
+    }
+  }
+
+  if (state.price === '') {
+    add('A', t('missingField') + t('price'));
+  }
+
+  if (!state.sn.trim()) {
+    add(
+      state.snSt === 'ok' || state.snSt === 'nf' ? 'R' : 'A',
+      state.snSt === 'ok' || state.snSt === 'nf'
+        ? t('r5')
+        : t('missingField') + t('sn')
+    );
+  } else if (state.snSt === 'nf') {
+    add('R', t('r5'));
+  } else if (state.snSt !== 'ok') {
+    add('A', t('a3'));
+  }
+
+  state.ck.forEach((item, index) => {
+    const name = itemName(index, state);
+    const critical = CR.includes(index);
+
+    if (item.s === 'na') {
+      if (
+        !NA_ALLOWED.has(index) ||
+        item.o.trim().length < 5
+      ) {
+        add('R', t('invalidNA') + name);
+      }
+      return;
+    }
+
+    if (index === 6 && item.s !== 'ok') {
+      add('R', t('r3') + t(item.s));
+      return;
+    }
+
+    if (item.s === 'alert') {
+      add(
+        critical ? 'R' : 'A',
+        t(critical ? 'r1' : 'a2') + name
+      );
+    } else if (item.s === 'pend') {
+      /*
+       * Ningún pendiente queda oculto bajo un verde.
+       */
+      add('A', t('a1') + name);
+    } else if (
+      item.s === 'ok' &&
+      critical &&
+      item.o.trim().length < 5
+    ) {
+      add('A', t('evidence') + name);
+    }
+  });
+
+  if (state.stock !== 'conf') {
+    add('R', t('r2') + t(state.stock));
+  }
+
+  for (const key of ['vendorSt', 'bankSt', 'taxSt']) {
+    if (state[key] !== 'ok') {
+      add(
+        state[key] === 'alert' ? 'R' : 'A',
+        t('verification') + t(key) + ': ' + t(state[key])
+      );
+    }
+  }
+
+  if (!state.seller.trim() && state.vendorSt === 'ok') {
+    add('R', t('invalidField') + t('vendorSt'));
+  }
+
+  if (state.vat === 'vunc') {
+    add('A', t(state.ctry === 'CH' ? 'r4ch' : 'r4'));
+
+    if (state.taxSt === 'ok') {
+      add('R', t('invalidField') + t('taxSt'));
+    }
+  }
+
+  /*
+   * p25 no dispara un veto automático.
+   * La revisión fiscal explícita sigue siendo necesaria.
+   */
+
+  if (state.ctry === 'CH' && state.customsSt !== 'ok') {
+    add(
+      state.customsSt === 'alert' ? 'R' : 'A',
+      t('verification') + t('customsSt') + ': ' + t(state.customsSt)
+    );
+  }
+
+  if (state.kau === 'unc') {
+    add('A', t('a4'));
+  }
+
+  const priority = { R: 0, A: 1, I: 2 };
+
+  triggered.sort((left, right) =>
+    priority[left.level] - priority[right.level] ||
+    left.text.localeCompare(right.text)
+  );
+
+  const level = triggered.some(item => item.level === 'R')
+    ? 'R'
+    : triggered.some(item => item.level === 'A')
+      ? 'A'
+      : 'G';
+
+  return { lv: level, r: triggered };
+}
+
+function riskHTML(result, compact = false) {
+  const items = result.r.length
+    ? `<ul${compact && result.r.length > 4 ? ' class="two"' : ''}>
+        ${result.r.map(item =>
+          `<li class="s${item.level}">${esc(item.text)}</li>`
+        ).join('')}
+       </ul>`
+    : `<div>${esc(t('nofire'))}</div>`;
+
+  return `
+    <strong>${esc(t(result.lv))}</strong>
+    <div class="fr">${esc(t('fired'))}:</div>
+    ${items}
+  `;
+}
+
+function fieldMarkup([key, type]) {
+  const label = esc(t(key));
+  const id = `field-${key}`;
+
+  if (Array.isArray(type)) {
+    const options = allowedOptions(key, type, S);
+
+    return `
+      <label for="${id}">
+        ${label}
+        <select id="${id}" data-k="${key}">
+          ${options.map(value => `
+            <option value="${esc(value)}"
+              ${S[key] === value ? 'selected' : ''}>
+              ${esc(t(value))}
+            </option>
+          `).join('')}
+        </select>
+      </label>
+    `;
+  }
+
+  const bad = fieldError(key);
+  const actualType = type === 'number' ? 'text' : type;
+
+  const extra =
+    key === 'price'
+      ? ' inputmode="decimal" autocomplete="off"'
+      : key === 'year'
+        ? ' inputmode="numeric" autocomplete="off"'
+        : '';
+
+  return `
+    <label for="${id}">
+      ${label}
+      <input
+        id="${id}"
+        type="${actualType}"
+        data-k="${key}"
+        maxlength="${TEXT_LIMITS[key]}"
+        value="${esc(S[key])}"
+        ${extra}
+        ${bad ? 'class="bad" aria-invalid="true"' : 'aria-invalid="false"'}
+      >
+    </label>
+  `;
+}
+
+function renderForm() {
+  const sellerFields = SELLER_FIELDS.filter(([key]) =>
+    key !== 'customsSt' || S.ctry === 'CH'
+  );
+
+  $('#vForm').innerHTML = `
+    <section>
+      <h2>${esc(t('s1'))}</h2>
+      <div class="g">
+        ${ASSET_FIELDS.map(fieldMarkup).join('')}
+      </div>
+    </section>
+
+    <section>
+      <h2>${esc(t('s2'))}</h2>
+      <div class="g">
+        ${sellerFields.map(fieldMarkup).join('')}
+      </div>
+
+      <p class="fr">
+        ${esc(
+          S.lang === 'es'
+            ? 'Los estados de verificación son declaraciones del operador. ' +
+              'La aplicación no consulta registros, bancos ni servicios fiscales.'
+            : 'Verification statuses are operator declarations. ' +
+              'The application does not query registries, banks or tax services.'
+        )}
+      </p>
+    </section>
+
+    <section>
+      <h2>${esc(t('s3'))}</h2>
+
+      ${S.ck.map((item, index) => {
+        const allowed = NA_ALLOWED.has(index)
+          ? STATUS
+          : STATUS.filter(status => status !== 'na');
+
+        /*
+         * Si una importación contiene un "na" no permitido,
+         * lo mostramos para que no quede oculto.
+         * El motor de reglas lo marcará como incidencia.
+         */
+        const options = allowed.includes(item.s)
+          ? allowed
+          : [...allowed, item.s];
+
+        return `
+          <div class="ck">
+            <b>${index + 1}</b>
+
+            <span id="ck-lbl-${index}">
+              ${esc(itemName(index))}
+              ${
+                CR.includes(index)
+                  ? `<span class="crit">● ${esc(t('crit'))}</span>`
+                  : ''
+              }
+            </span>
+
+            <select
+              id="ck-status-${index}"
+              data-i="${index}"
+              data-s="${esc(item.s)}"
+              aria-labelledby="ck-lbl-${index}"
+            >
+              ${options.map(status => `
+                <option
+                  value="${esc(status)}"
+                  ${item.s === status ? 'selected' : ''}
+                >
+                  ${esc(t(status))}
+                </option>
+              `).join('')}
+            </select>
+
+            <input
+              id="ck-note-${index}"
+              type="text"
+              data-o="${index}"
+              maxlength="90"
+              placeholder="${esc(t('obs'))}"
+              aria-label="${esc(t('obs') + ' ' + (index + 1))}"
+              value="${esc(item.o)}"
+            >
+          </div>
+        `;
+      }).join('')}
+
+      <p class="fr">
+        ${esc(
+          S.lang === 'es'
+            ? 'En los ítems críticos marcados como verificados, anota una ' +
+              'referencia breve de la evidencia revisada. “No aplicable” ' +
+              'requiere justificación y solo está disponible en los ítems habilitados.'
+            : 'For critical items marked verified, enter a short reference ' +
+              'to the evidence reviewed. “Not applicable” requires justification ' +
+              'and is available only for enabled items.'
+        )}
+      </p>
+    </section>
+
+    <section>
+      <h2>${esc(t('s4'))}</h2>
+
+      <div class="g">
+        <label for="field-notes">
+          ${esc(t('notes'))}
+          <textarea
+            id="field-notes"
+            data-k="notes"
+            maxlength="700"
+          >${esc(S.notes)}</textarea>
+        </label>
+
+        <label for="field-next">
+          ${esc(t('next'))}
+          <textarea
+            id="field-next"
+            data-k="next"
+            maxlength="300"
+          >${esc(S.next)}</textarea>
+        </label>
+      </div>
+    </section>
+  `;
+}
+
+/* -------------------------------------------------------
+ * Correo de seguimiento en alemán
+ * ----------------------------------------------------- */
+
+function singleLine(value, maximum = 200) {
+  return String(value ?? '')
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maximum);
+}
+
+function mailText() {
+  const pending = [];
+  const issues = [];
+
+  const component = COMP[S.cat] ?? COMP.c6;
+  const assetName = S.cat === 'c5' ? 'das Fahrzeug' : 'die Maschine';
+
+  const itemLabels = [
+    'Typenschild / Seriennummer',
+    'Konformitätsunterlagen',
+    'Prüfunterlagen',
+    'Wartungshistorie',
+    'Betriebsvideo',
+    'Zustand der Hauptkomponenten',
+    'Eigentumsnachweis / Lastenfreiheit',
+    'Verladung / Abholung'
+  ];
+
+  const requests = [
+    'ein gut lesbares Foto des Typenschilds und die vollständige Seriennummer',
+    'die für dieses konkrete Gerät vorhandenen Konformitätsunterlagen; ' +
+      'falls diese nicht vorliegen oder nicht anwendbar sind, bitte mit Begründung',
+    'die vorhandenen Prüfberichte mit Prüfdatum, Umfang und gegebenenfalls ' +
+      'nächster Fälligkeit; bitte erläutern Sie, welche Prüfung für das Gerät vorliegt',
+    'die Wartungshistorie und vorhandene Servicenachweise',
+    'ein aktuelles, möglichst ungeschnittenes Betriebsvideo mit nachvollziehbarer ' +
+      'Zuordnung zum angebotenen Gerät',
+    'eine Beschreibung des Zustands der Hauptkomponenten (' + component[2] + ') ' +
+      'einschließlich bekannter Mängel',
+    'Unterlagen zur Eigentümerstellung sowie eine schriftliche Erklärung ' +
+      'zu bekannten Rechten Dritter oder bestehenden Belastungen',
+    'die Verladebedingungen, die dafür anfallenden Kosten und den möglichen Abholtermin'
+  ];
+
+  if (S.snSt !== 'ok' || !S.sn.trim()) {
+    pending.push('die vollständige Serien- bzw. Fahrgestellnummer');
+  }
+
+  S.ck.forEach((item, index) => {
+    if (item.s === 'pend') {
+      pending.push(requests[index]);
+    }
+
+    if (item.s === 'alert') {
+      const note = singleLine(item.o, 90);
+
+      issues.push(
+        itemLabels[index] + (note ? ': ' + note : ': bitte erläutern')
+      );
+    }
+
+    if (item.s === 'na') {
+      const justified =
+        NA_ALLOWED.has(index) &&
+        item.o.trim().length >= 5;
+
+      if (!justified) {
+        pending.push(
+          'eine nachvollziehbare Begründung, warum „' +
+          itemLabels[index] +
+          '“ nicht anwendbar sein soll'
+        );
+      }
+    }
+
+    if (
+      item.s === 'ok' &&
+      CR.includes(index) &&
+      item.o.trim().length < 5
+    ) {
+      pending.push(
+        'einen nachvollziehbaren Nachweis zu „' +
+        itemLabels[index] +
+        '“'
+      );
+    }
+  });
+
+  if (S.stock !== 'conf') {
+    pending.push(
+      'eine schriftliche Bestätigung, ob ' +
+      assetName +
+      ' aktuell für uns verfügbar ist, einschließlich etwaiger Reservierungen'
+    );
+  }
+
+  if (S.vendorSt !== 'ok') {
+    pending.push(
+      'die vollständigen Unternehmensdaten und die Angaben, ' +
+      'mit denen wir die Identität des Vertragspartners unabhängig prüfen können'
+    );
+  }
+
+  if (S.bankSt !== 'ok') {
+    pending.push(
+      'die Bestätigung, auf welchen Vertragspartner die vorgesehene ' +
+      'Zahlungsempfängerverbindung lautet; wir werden diese Angaben ' +
+      'über einen unabhängig geprüften Kontaktweg abgleichen'
+    );
+  }
+
+  if (S.vat === 'vunc' || S.taxSt !== 'ok') {
+    pending.push(
+      'einen Rechnungsentwurf mit Währung, Preisbestandteilen und dem ' +
+      'von Ihnen vorgesehenen steuerlichen Behandlungshinweis; ' +
+      'wir lassen diesen vor Vertragsabschluss prüfen'
+    );
+  }
+
+  if (S.vat === 'p25') {
+    if (S.taxSt !== 'ok') {
+      issues.push(
+        'Bitte erläutern Sie die im Angebot angegebene Margenbesteuerung ' +
+        'und stellen Sie einen dazu passenden Rechnungsentwurf bereit.'
+      );
+    }
+  }
+
+  if (S.ctry === 'CH' && S.customsSt !== 'ok') {
+    pending.push(
+      'die geplanten Ausfuhr- und Transportunterlagen sowie die vereinbarte ' +
+      'Aufteilung der Zuständigkeiten und Kosten für Ausfuhr, Einfuhr und Zollabwicklung'
+    );
+  }
+
+  if (S.kau === 'unc') {
+    pending.push(
+      'die Information, ob eine Kaution verlangt wird; falls ja, bitte mit ' +
+      'Betrag, Währung, Rückzahlungsbedingungen und vereinbarter Frist'
+    );
+  }
+
+  const uniquePending = [...new Set(pending)];
+  const uniqueIssues = [...new Set(issues)];
+
+  if (!uniquePending.length && !uniqueIssues.length) {
+    return null;
+  }
+
+  const model = singleLine(S.model) || (
+    S.cat === 'c5' ? 'Fahrzeug' : 'Maschine'
+  );
+
+  const serial = singleLine(S.sn, 100);
+  const reference = singleLine(S.ref, 100);
+  const contact = singleLine(S.contact);
+  const operator = singleLine(S.op);
+
+  const subject =
+    'Anfrage zu Unterlagen – ' +
+    model +
+    (serial ? ' / SN ' + serial : '') +
+    (reference ? ' – Ref. ' + reference : '');
+
+  const details = [
+    S.year && validYear(S.year) ? 'Baujahr ' + S.year : '',
+    singleLine(S.use, 100)
+  ].filter(Boolean).join(', ');
+
+  const greeting = contact
+    ? 'Guten Tag ' + contact + ','
+    : 'Sehr geehrte Damen und Herren,';
+
+  const paragraphs = [
+    'Betreff: ' + subject,
+    greeting,
+    'wir prüfen Ihr Angebot für ' +
+      model +
+      (details ? ' (' + details + ')' : '') +
+      ' und bitten vor einer weiteren Entscheidung um die folgenden Angaben.'
+  ];
+
+  if (uniquePending.length) {
+    paragraphs.push(
+      'Benötigte Unterlagen und Angaben:\n' +
+      uniquePending.map(value => '- ' + value).join('\n')
+    );
+  }
+
+  if (uniqueIssues.length) {
+    paragraphs.push(
+      'Bitte klären Sie außerdem folgende Punkte:\n' +
+      uniqueIssues.map(value => '- ' + value).join('\n')
+    );
+  }
+
+  paragraphs.push(
+    'Bitte senden Sie uns die vorhandenen Unterlagen als PDF oder gut lesbare ' +
+    'Fotos. Falls etwas nicht vorliegt, teilen Sie uns dies bitte ausdrücklich mit.'
+  );
+
+  paragraphs.push(
+    'Diese Anfrage ist noch keine Bestellung oder Zahlungszusage.'
+  );
+
+  paragraphs.push(
+    'Vielen Dank im Voraus.\n\nMit freundlichen Grüßen\n' +
+    (operator || '[Name / Unternehmen]')
+  );
+
+  return paragraphs.join('\n\n');
+}
+
+/* -------------------------------------------------------
+ * Ficha ejecutiva
+ * ----------------------------------------------------- */
+
+function displayValue(value) {
+  const text = String(value ?? '').trim();
+  return esc(text || '—');
+}
+
+function displayPrice() {
+  if (S.price === '') return '—';
+
+  const price = parsePrice(S.price);
+
+  if (price === null) {
+    return esc(
+      S.lang === 'es'
+        ? 'Entrada inválida: ' + S.price
+        : 'Invalid input: ' + S.price
+    );
+  }
+
+  return esc(
+    new Intl.NumberFormat(
+      S.lang === 'es' ? 'es-ES' : 'en-IE',
+      {
+        style: 'currency',
+        currency: S.currency
+      }
+    ).format(price)
+  );
+}
+
+function renderSheet(result) {
+  const colors = {
+    R: '#a8231b',
+    A: '#7a5000',
+    G: '#1d6436'
+  };
+
+  const values = [
+    ['cat', t(S.cat)],
+    ['model', S.model],
+    ['year', S.year],
+    ['use', S.use],
+    ['sn', (S.sn || '—') + ' · ' + t(S.snSt)],
+    ['price', null],
+    ['currency', S.currency],
+    ['ctry', S.ctry],
+    ['seller', S.seller],
+    ['city', S.city],
+    ['contact', S.contact],
+    ['chan', t(S.chan)],
+    ['stock', t(S.stock)],
+    ['vat', t(S.vat)],
+    ['kau', t(S.kau)],
+    ['vendorSt', t(S.vendorSt)],
+    ['bankSt', t(S.bankSt)],
+    ['taxSt', t(S.taxSt)]
+  ];
+
+  if (S.ctry === 'CH') {
+    values.push(['customsSt', t(S.customsSt)]);
+  }
+
+  const rows = [];
+
+  function valueCell(key, value) {
+    if (key === 'price') return displayPrice();
+
+    if (fieldError(key)) {
+      return `
+        <span class="sR">
+          ${esc(
+            S.lang === 'es' ? 'Entrada inválida: ' : 'Invalid input: '
+          )}
+          ${displayValue(value)}
+        </span>
+      `;
+    }
+
+    return displayValue(value);
+  }
+
+  for (let index = 0; index < values.length; index += 2) {
+    const left = values[index];
+    const right = values[index + 1];
+
+    rows.push(`
+      <tr>
+        <th scope="row">${esc(t(left[0]))}</th>
+        <td>${valueCell(left[0], left[1])}</td>
+
+        ${
+          right
+            ? `
+              <th scope="row">${esc(t(right[0]))}</th>
+              <td>${valueCell(right[0], right[1])}</td>
+            `
+            : '<th></th><td></td>'
+        }
+      </tr>
+    `);
+  }
+
+  const normalizedURL = safeURL(S.url);
+
+  const urlContent = normalizedURL
+    ? `
+      <a
+        class="url"
+        href="${esc(normalizedURL)}"
+        target="_blank"
+        rel="noopener noreferrer"
+        referrerpolicy="no-referrer"
+      >${esc(S.url.trim())}</a>
+    `
+    : displayValue(S.url);
+
+  rows.push(`
+    <tr>
+      <th scope="row">${esc(t('url'))}</th>
+      <td colspan="3">${urlContent}</td>
+    </tr>
+  `);
+
+  const statusClass = {
+    ok: 'G',
+    pend: 'A',
+    alert: 'R',
+    na: 'I'
+  };
+
+  const explanation = S.lang === 'es'
+    ? 'Clasificación basada exclusivamente en las reglas internas y los datos ' +
+      'introducidos. No es una certificación, una estimación probabilística ' +
+      'ni una autorización de pago.'
+    : 'Classification based solely on internal rules and entered data. ' +
+      'It is not a certification, a probability estimate or a payment authorisation.';
+
+  $('#sheet').innerHTML = `
+    <div class="hd">
+      <div>
+        <h3>${esc(t('title'))}</h3>
+
+        <div>
+          ${esc(t('ref'))}: <b>${displayValue(S.ref)}</b>
+          &nbsp; ${esc(t('date'))}: ${displayValue(S.date)}
+        </div>
+
+        <div>
+          ${esc(t('op'))}: ${displayValue(S.op)}
+        </div>
+      </div>
+
+      <div>
+        <span
+          class="bd"
+          style="background:${colors[result.lv]}"
+        >
+          ${esc(t(result.lv).split(' · ')[0])}
+        </span>
+      </div>
+    </div>
+
+    <div
+      class="rk"
+      style="border-left:4px solid ${colors[result.lv]}"
+    >
+      ${riskHTML(result, true)}
+      <p class="fr">${esc(explanation)}</p>
+    </div>
+
+    <table>
+      <caption class="sr-only">${esc(t('s1'))}</caption>
+      <tbody>${rows.join('')}</tbody>
+    </table>
+
+    <table>
+      <caption class="sr-only">${esc(t('s3'))}</caption>
+
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">${esc(t('item'))}</th>
+          <th scope="col">${esc(t('status'))}</th>
+          <th scope="col">${esc(t('obs'))}</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        ${S.ck.map((item, index) => `
+          <tr>
+            <td>${index + 1}</td>
+
+            <td>
+              ${esc(itemName(index))}
+              ${CR.includes(index) ? ' ●' : ''}
+            </td>
+
+            <td class="s${statusClass[item.s] ?? 'I'}">
+              ${esc(t(item.s))}
+            </td>
+
+            <td class="pw">${displayValue(item.o)}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">${esc(t('notes'))}</th>
+          <th scope="col">${esc(t('next'))}</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td class="pw">${displayValue(S.notes)}</td>
+          <td class="pw">${displayValue(S.next)}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="ft">
+      ${esc(t('disc'))}
+      <br>
+      ${esc(explanation)}
+      <br>
+      ● = ${esc(t('crit'))}
+      &nbsp;
+      ${esc(t('gen'))}: ${esc(localISODate())}
+      &nbsp; · &nbsp; App v2
+    </div>
+  `;
+}
+
+/* -------------------------------------------------------
+ * Actualización de resultados y navegación
+ * ----------------------------------------------------- */
+
+function updateFieldValidation() {
+  for (const key of ['date', 'year', 'price', 'url']) {
+    const input = $('#field-' + key);
+    if (!input) continue;
+
+    const bad = fieldError(key);
+
+    input.classList.toggle('bad', bad);
+    input.setAttribute('aria-invalid', String(bad));
+
+    if (bad) {
+      input.setAttribute('aria-describedby', 'risk');
+    } else {
+      input.removeAttribute('aria-describedby');
+    }
+  }
+}
+
+function update() {
+  const result = rules();
+  const email = mailText();
+
+  const risk = $('#risk');
+  risk.className = 'risk np ' + result.lv;
+  risk.innerHTML = riskHTML(result);
+
+  $('#mail').textContent = email || t('nomail');
+  $('#bCopy').disabled = !email;
+  $('#cpMsg').textContent = '';
+
+  updateFieldValidation();
+  renderSheet(result);
+}
+
+function show(view, focusTab = false) {
+  const validViews = ['vForm', 'vMail', 'vSheet'];
+
+  if (!validViews.includes(view)) return;
+
+  activeView = view;
+
+  for (const id of validViews) {
+    const panel = $('#' + id);
+    const selected = id === view;
+
+    panel.classList.toggle('hid', !selected);
+    panel.hidden = !selected;
+  }
+
+  document.querySelectorAll('nav button[data-v]').forEach(button => {
+    const selected = button.dataset.v === view;
+
+    button.setAttribute('aria-selected', String(selected));
+    button.tabIndex = selected ? 0 : -1;
+
+    if (selected && focusTab) button.focus();
+  });
+}
+
+function renderAll() {
+  document.documentElement.lang = S.lang;
+  document.title = t('title');
+
+  $('h1').innerHTML = `
+    ${esc(t('title'))}
+    <small>${esc(t('sub'))}</small>
+  `;
+
+  const buttons = [
+    ['bLang', 'lang'],
+    ['bDemo', 'demo'],
+    ['bClear', 'clear'],
+    ['bExp', 'exp'],
+    ['bImp', 'imp'],
+    ['bPrint', 'print'],
+    ['bCopy', 'copy'],
+    ['bCheck', 'checkLogic']
+  ];
+
+  for (const [id, key] of buttons) {
+    $('#' + id).textContent = t(key);
+  }
+
+  $('#bLang').setAttribute(
+    'aria-label',
+    S.lang === 'es' ? 'Switch to English' : 'Cambiar a español'
+  );
+
+  $('#tMail').textContent = t('vMail');
+  $('#privacyNotice').textContent = t('privacy');
+
+  const nav = $('nav');
+  nav.setAttribute('aria-label', S.lang === 'es' ? 'Vistas' : 'Views');
+
+  document.querySelectorAll('nav button[data-v]').forEach(button => {
+    const panelId = button.dataset.v;
+
+    button.textContent = t(panelId);
+    button.id = 'tab-' + panelId;
+    button.type = 'button';
+    button.setAttribute('role', 'tab');
+    button.setAttribute('aria-controls', panelId);
+
+    const panel = $('#' + panelId);
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', button.id);
+    panel.tabIndex = 0;
+  });
+
+  $('#risk').setAttribute(
+    'aria-label',
+    S.lang === 'es' ? 'Resultado de revisión' : 'Review result'
+  );
+
+  renderForm();
+  update();
+  show(activeView);
+
+  if (storageFailed) notify(t('saveError'));
+}
+
+/* -------------------------------------------------------
+ * Edición del formulario
+ * ----------------------------------------------------- */
+
+function handleFormEvent(event) {
+  const element = event.target;
+  const data = element.dataset;
+
+  if (!data) return;
+
+  if (Object.hasOwn(data, 'k')) {
+    const key = data.k;
+
+    if (
+      !ALL_FIELDS.some(([field]) => field === key) &&
+      !['notes', 'next'].includes(key)
+    ) {
+      return;
+    }
+
+    const descriptor = ALL_FIELDS.find(([field]) => field === key);
+    const type = descriptor?.[1];
+
+    if (Array.isArray(type)) {
+      const options = allowedOptions(key, type, S);
+
+      if (!options.includes(element.value)) return;
+    }
+
+    const maximum = TEXT_LIMITS[key];
+
+    S[key] = maximum
+      ? element.value.slice(0, maximum)
+      : element.value;
+
+    if (key === 'ctry' && S.ctry !== 'CH' && S.vat === 'export') {
+      S.vat = 'vunc';
+      S.taxSt = 'pend';
+    }
+
+    if (key === 'ctry') {
+      renderForm();
+
+      const countryInput = $('#field-ctry');
+      if (countryInput) countryInput.focus();
+    }
+
+    if (key === 'cat') {
+      const label = $('#ck-lbl-5');
+
+      if (label) {
+        label.innerHTML = `
+          ${esc(itemName(5))}
+          <span class="crit">● ${esc(t('crit'))}</span>
+        `;
+      }
+    }
+  } else if (Object.hasOwn(data, 'i')) {
+    const index = Number(data.i);
+
+    if (
+      !Number.isInteger(index) ||
+      index < 0 ||
+      index >= S.ck.length ||
+      !STATUS.includes(element.value)
+    ) {
+      return;
+    }
+
+    if (element.value === 'na' && !NA_ALLOWED.has(index)) {
+      element.value = S.ck[index].s;
+      return;
+    }
+
+    S.ck[index].s = element.value;
+    element.dataset.s = element.value;
+  } else if (Object.hasOwn(data, 'o')) {
+    const index = Number(data.o);
+
+    if (
+      !Number.isInteger(index) ||
+      index < 0 ||
+      index >= S.ck.length
+    ) {
+      return;
+    }
+
+    S.ck[index].o = element.value.slice(0, 90);
+  } else {
+    return;
+  }
+
+  scheduleSave();
+  update();
+}
+
+$('#vForm').addEventListener('input', event => {
+  if (event.target.tagName !== 'SELECT') {
+    handleFormEvent(event);
+  }
+});
+
+$('#vForm').addEventListener('change', event => {
+  if (event.target.tagName === 'SELECT') {
+    handleFormEvent(event);
+  }
+});
+
+/* -------------------------------------------------------
+ * Pestañas: ratón y teclado
+ * ----------------------------------------------------- */
+
+const tabButtons = [...document.querySelectorAll('nav button[data-v]')];
+
+tabButtons.forEach(button => {
+  button.addEventListener('click', () => show(button.dataset.v));
+
+  button.addEventListener('keydown', event => {
+    const index = tabButtons.indexOf(button);
+    let nextIndex = index;
+
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % tabButtons.length;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = tabButtons.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    show(tabButtons[nextIndex].dataset.v, true);
+  });
+});
+
+/* -------------------------------------------------------
+ * Idioma, borrado y ejemplo
+ * ----------------------------------------------------- */
+
+$('#bLang').addEventListener('click', () => {
+  S.lang = S.lang === 'es' ? 'en' : 'es';
+  renderAll();
+  scheduleSave();
+});
+
+$('#bClear').addEventListener('click', () => {
+  if (!confirm(t('confClear'))) return;
+
+  /*
+   * Invalida una lectura de importación que aún esté pendiente.
+   */
+  importSequence += 1;
+
+  const language = S.lang;
+  S = blank();
+  S.lang = language;
+
+  activeView = 'vForm';
+  renderAll();
+  scheduleSave();
+});
+
+function exampleState(language = S.lang) {
+  const english = language === 'en';
+
+  return normalize({
+    ...blank(),
+    lang: language,
+    ref: 'DEMO-001',
+    op: english ? 'Sample operator' : 'Operador de ejemplo',
+    ctry: 'DE',
+    cat: 'c1',
+    model: 'Equipo industrial ficticio — DEMO',
+    year: String(new Date().getFullYear() - 8),
+    use: '7.850 h — DEMO',
+    sn: 'DEMO-SN-000001',
+    snSt: 'ok',
+    price: '14900',
+    currency: 'EUR',
+    url: 'https://example.com/industrial-demo',
+    seller: english
+      ? 'Fictional seller — DEMO'
+      : 'Vendedor ficticio — DEMO',
+    city: 'Ciudad de ejemplo — DEMO',
+    contact: 'Contacto de ejemplo',
+    chan: 'mail',
+    stock: 'conf',
+    vat: 'mwst',
+    kau: 'unc',
+    vendorSt: 'pend',
+    bankSt: 'pend',
+    taxSt: 'pend',
+    customsSt: 'pend',
+
+    notes: english
+      ? 'Entirely fictional sample. No actual seller, machine or verification is represented.'
+      : 'Ejemplo completamente ficticio. No representa un vendedor, una máquina ni verificaciones reales.',
+
+    next: english
+      ? 'Obtain missing documents and independently review seller, payment and tax information.'
+      : 'Obtener documentos pendientes y revisar de forma independiente identidad, pago y fiscalidad.',
+
+    ck: [
+      { s: 'ok', o: 'DEMO: referencia de foto de placa' },
+      { s: 'pend', o: '' },
+      { s: 'pend', o: '' },
+      { s: 'ok', o: 'DEMO: referencia de historial' },
+      { s: 'pend', o: '' },
+      { s: 'ok', o: 'DEMO: descripción; pendiente inspección física' },
+      { s: 'ok', o: 'DEMO: referencia documental de propiedad' },
+      { s: 'pend', o: '' }
+    ]
+  });
+}
+
+$('#bDemo').addEventListener('click', () => {
+  if (!confirm(t('demoConfirm'))) return;
+
+  importSequence += 1;
+  S = exampleState();
+  activeView = 'vForm';
+
+  renderAll();
+  scheduleSave();
+});
+
+/* -------------------------------------------------------
+ * Exportación JSON
+ * ----------------------------------------------------- */
+
+function safeFilename(value) {
+  const name = singleLine(value, 100)
+    .replace(/[^a-zA-Z0-9._-]+/g, '_')
+    .replace(/^[._-]+|[._-]+$/g, '');
+
+  return name || 'sin-ref';
+}
+
+$('#bExp').addEventListener('click', () => {
+  let objectURL = null;
+
+  try {
+    const content = JSON.stringify(envelope(), null, 2);
+    const blob = new Blob([content], {
+      type: 'application/json;charset=utf-8'
+    });
+
+    objectURL = URL.createObjectURL(blob);
+
+    const anchor = document.createElement('a');
+    anchor.href = objectURL;
+    anchor.download = 'dossier_' + safeFilename(S.ref) + '.json';
+
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+
+    const exportedURL = objectURL;
+    setTimeout(() => URL.revokeObjectURL(exportedURL), 2000);
+
+    notify(
+      S.lang === 'es'
+        ? 'Descarga JSON solicitada. Comprueba que el archivo se haya guardado.'
+        : 'JSON download requested. Check that the file was saved.'
+    );
+  } catch (error) {
+    if (objectURL) URL.revokeObjectURL(objectURL);
+
+    console.error('Error de exportación.', error);
+
+    notify(
+      S.lang === 'es'
+        ? 'No se pudo generar la exportación.'
+        : 'The export could not be generated.'
+    );
+  }
+});
+
+/* -------------------------------------------------------
+ * Importación JSON
+ * ----------------------------------------------------- */
+
+$('#bImp').addEventListener('click', () => {
+  $('#fImp').value = '';
+  $('#fImp').click();
+});
+
+$('#fImp').addEventListener('change', async event => {
+  const input = event.target;
+  const file = input.files?.[0];
+
+  if (!file) return;
+
+  const sequence = ++importSequence;
+
+  if (file.size > MAX_FILE_SIZE) {
+    notify(t('tooLarge'));
+    input.value = '';
+    return;
+  }
+
+  try {
+    const content = await file.text();
+
+    if (sequence !== importSequence) return;
+
+    const parsed = JSON.parse(content.replace(/^\uFEFF/, ''));
+    const imported = decodeDocument(parsed);
+
+    /*
+     * Confirmación después de leer y validar el archivo:
+     * no se reemplaza un borrador por un archivo inválido.
+     */
+    if (!confirm(t('importConfirm'))) return;
+    if (sequence !== importSequence) return;
+
+    S = imported;
+    activeView = 'vForm';
+
+    renderAll();
+    scheduleSave();
+    notify(t('imported'));
+  } catch (error) {
+    if (sequence !== importSequence) return;
+
+    console.warn('Importación rechazada.', error);
+    notify(t('importError'));
+  } finally {
+    input.value = '';
+  }
+});
+
+/* -------------------------------------------------------
+ * Copia del correo
+ * ----------------------------------------------------- */
+
+$('#bCopy').addEventListener('click', async () => {
+  const email = mailText();
+
+  if (!email) return;
+
+  let copied = false;
+
+  if (window.isSecureContext && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(email);
+      copied = true;
+    } catch (error) {
+      console.info('Copia automática no disponible.', error);
+    }
+  }
+
+  if (copied) {
+    $('#cpMsg').textContent = t('copied');
+    return;
+  }
+
+  /*
+   * Alternativa manual explícita.
+   * No utilizamos una llamada obsoleta ni anunciamos un éxito sin comprobarlo.
+   */
+  const selection = window.getSelection();
+
+  if (selection) {
+    const range = document.createRange();
+    range.selectNodeContents($('#mail'));
+
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+
+  $('#cpMsg').textContent = t('manualCopy');
+});
+
+/* -------------------------------------------------------
+ * Impresión
+ * ----------------------------------------------------- */
+
+let viewBeforePrint = null;
+
+window.addEventListener('beforeprint', () => {
+  persist();
+  update();
+
+  if (viewBeforePrint === null) {
+    viewBeforePrint = activeView;
+  }
+
+  show('vSheet');
+});
+
+window.addEventListener('afterprint', () => {
+  if (viewBeforePrint === null) return;
+
+  const previous = viewBeforePrint;
+  viewBeforePrint = null;
+  show(previous);
+});
+
+$('#bPrint').addEventListener('click', () => {
+  /*
+   * No bloqueamos la impresión de un expediente incompleto:
+   * sus errores y pendientes deben figurar en la ficha.
+   */
+  persist();
+  update();
+  window.print();
+});
+
+/* -------------------------------------------------------
+ * Comprobaciones de lógica
+ * ----------------------------------------------------- */
+
+function completeTestState() {
+  const state = blank();
+
+  Object.assign(state, {
+    ref: 'TEST-001',
+    op: 'Operador de prueba',
+    model: 'Activo ficticio de prueba',
+    seller: 'Vendedor ficticio de prueba',
+    sn: 'TEST-SN-001',
+    snSt: 'ok',
+    price: '1000',
+    stock: 'conf',
+    vat: 'mwst',
+    kau: 'no',
+    vendorSt: 'ok',
+    bankSt: 'ok',
+    taxSt: 'ok',
+    customsSt: 'ok'
+  });
+
+  state.ck = state.ck.map(() => ({
+    s: 'ok',
+    o: 'Referencia documental de prueba'
+  }));
+
+  return state;
+}
+
+function cloneState(state) {
+  return JSON.parse(JSON.stringify(state));
+}
+
+function runLogicChecks() {
+  const results = [];
+
+  const check = (name, condition) => {
+    results.push({ name, passed: Boolean(condition) });
+  };
+
+  const rejects = callback => {
+    try {
+      callback();
+      return false;
+    } catch {
+      return true;
+    }
+  };
+
+  const base = completeTestState();
+
+  check(
+    'Expediente que cumple las reglas internas: verde',
+    rules(base).lv === 'G'
+  );
+
+  check(
+    'Expediente vacío: no verde',
+    rules(blank()).lv !== 'G'
+  );
+
+  const missingSerial = cloneState(base);
+  missingSerial.sn = '';
+
+  check(
+    'Serie verificada pero vacía: rojo',
+    rules(missingSerial).lv === 'R'
+  );
+
+  const pendingItem = cloneState(base);
+  pendingItem.ck[3].s = 'pend';
+
+  check(
+    'Ítem no crítico pendiente: no verde',
+    rules(pendingItem).lv === 'A'
+  );
+
+  const ownership = cloneState(base);
+  ownership.ck[6].s = 'pend';
+
+  check(
+    'Propiedad pendiente: rojo según la política interna',
+    rules(ownership).lv === 'R'
+  );
+
+  const noEvidence = cloneState(base);
+  noEvidence.ck[0].o = '';
+
+  check(
+    'Ítem crítico sin referencia de evidencia: ámbar',
+    rules(noEvidence).lv === 'A'
+  );
+
+  const marginScheme = cloneState(base);
+  marginScheme.vat = 'p25';
+
+  check(
+    'Margen con revisión declarada completa: no veto automático',
+    rules(marginScheme).lv === 'G'
+  );
+
+  const marginPending = cloneState(marginScheme);
+  marginPending.taxSt = 'pend';
+
+  check(
+    'Margen con revisión fiscal pendiente: ámbar',
+    rules(marginPending).lv === 'A'
+  );
+
+  const swiss = cloneState(base);
+  swiss.ctry = 'CH';
+  swiss.vat = 'export';
+  swiss.customsSt = 'pend';
+
+  check(
+    'CH con revisión aduanera pendiente: ámbar',
+    rules(swiss).lv === 'A'
+  );
+
+  const invalidNA = cloneState(base);
+  invalidNA.ck[0] = {
+    s: 'na',
+    o: 'Justificación de prueba'
+  };
+
+  check(
+    'No aplicable en ítem no permitido: rojo',
+    rules(invalidNA).lv === 'R'
+  );
+
+  const validNA = cloneState(base);
+  validNA.ck[1] = {
+    s: 'na',
+    o: 'Justificación de prueba revisada por el operador'
+  };
+
+  check(
+    'No aplicable permitido y justificado: aceptado',
+    rules(validNA).lv === 'G'
+  );
+
+  check(
+    'Precio con coma decimal',
+    parsePrice('1234,56') === 1234.56
+  );
+
+  check(
+    'Precio negativo rechazado',
+    parsePrice('-10') === null
+  );
+
+  check(
+    'Notación exponencial rechazada',
+    parsePrice('1e6') === null
+  );
+
+  check(
+    'Fecha imposible rechazada',
+    !validDate('2025-02-30')
+  );
+
+  check(
+    'URL javascript rechazada',
+    safeURL('javascript:alert(1)') === null
+  );
+
+  check(
+    'URL con credenciales rechazada',
+    safeURL('https://user:password@example.com/') === null
+  );
+
+  check(
+    'Importación sin checklist rechazada',
+    rejects(() => normalize({ ref: 'TEST' }))
+  );
+
+  const unknownField = cloneState(base);
+  unknownField.unexpected = true;
+
+  check(
+    'Campo desconocido rechazado',
+    rejects(() => normalize(unknownField))
+  );
+
+  const exported = {
+    app: APP_ID,
+    version: 2,
+    data: base
+  };
+
+  check(
+    'Sobre JSON v2 aceptado',
+    decodeDocument(exported).ref === base.ref
+  );
+
+  check(
+    'Versión JSON desconocida rechazada',
+    rejects(() =>
+      decodeDocument({
+        app: APP_ID,
+        version: 999,
+        data: base
+      })
+    )
+  );
+
+  console.table(results);
+
+  const failures = results.filter(result => !result.passed);
+
+  notify(
+    failures.length
+      ? (
+          S.lang === 'es'
+            ? `${failures.length} comprobaciones fallidas. Consulta la consola.`
+            : `${failures.length} checks failed. See the console.`
+        )
+      : (
+          S.lang === 'es'
+            ? `${results.length} comprobaciones de lógica superadas. ` +
+              'No equivalen a pruebas de navegador ni a validación del modelo de riesgo.'
+            : `${results.length} logic checks passed. ` +
+              'This is not browser testing or risk-model validation.'
+        )
+  );
+}
+
+/* -------------------------------------------------------
+ * Persistencia y avisos
+ * ----------------------------------------------------- */
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') persist();
+});
+
+window.addEventListener('pagehide', persist);
+
+window.addEventListener('beforeunload', event => {
+  persist();
+
+  /*
+   * El navegador puede no mostrar este aviso.
+   * No sustituye a una exportación JSON.
+   */
+  if (dirty && storageFailed) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
+});
+
+/* -------------------------------------------------------
+ * Preparación de elementos auxiliares e inicio
+ * ----------------------------------------------------- */
+
+const statusElement = document.createElement('p');
+statusElement.id = 'appStatus';
+statusElement.className = 'fr np';
+statusElement.setAttribute('role', 'status');
+statusElement.setAttribute('aria-live', 'polite');
+statusElement.setAttribute('aria-atomic', 'true');
+
+const privacyElement = document.createElement('p');
+privacyElement.id = 'privacyNotice';
+privacyElement.className = 'fr np';
+
+$('main').insertBefore(privacyElement, $('nav'));
+$('main').insertBefore(statusElement, $('nav'));
+
+const checkButton = document.createElement('button');
+checkButton.id = 'bCheck';
+checkButton.type = 'button';
+checkButton.addEventListener('click', runLogicChecks);
+
+$('header .bar').append(checkButton);
+
+document.querySelectorAll('header button, #bCopy').forEach(button => {
+  button.type = 'button';
+});
+
+$('#risk').setAttribute('role', 'region');
+$('#risk').setAttribute(
+  'aria-label',
+  S.lang === 'es' ? 'Resultado de revisión' : 'Review result'
+);
+
+/*
+ * No usamos un aria-live en todo el listado de riesgo:
+ * evitaría anunciar repetidamente un bloque largo con cada pulsación.
+ */
+renderAll();
+</script>
+</body>
+</html>
